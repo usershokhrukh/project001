@@ -1,0 +1,136 @@
+:root {
+    --grid-color: #ddd;
+    --board-bg: #fff; 
+    --sidebar-bg: #f5f5f5;
+    --accent-color: #3f51b5;
+    --grid-size: 20px;
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* === Grid Layout === */
+.grid-layout-container {
+    display: grid;
+    grid-template-columns: 250px 1fr; 
+    height: 100vh;
+}
+
+/* === 1-Ustun: Shakllar Paneli === */
+.shapes-sidebar {
+    background-color: var(--sidebar-bg);
+    padding: 20px 10px;
+    border-right: 2px solid #ddd;
+    overflow-y: auto;
+    grid-column: 1 / 2;
+}
+.shapes-sidebar h2 {
+    color: var(--accent-color);
+    text-align: center;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+.shape-item {
+    padding: 15px;
+    margin: 10px 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+    cursor: grab;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s, transform 0.1s;
+}
+.shape-item:hover {
+    background-color: #e0e0e0;
+}
+.shape-icon {
+    display: block;
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    line-height: 1;
+}
+
+/* === 2-Ustun: Kletkali Doska === */
+.grid-board-area {
+    grid-column: 2 / 3;
+    background-color: var(--board-bg);
+    color: #999;
+    
+    /* Kletkali Fonni Yaratish */
+    background-image: 
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+    position: relative; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Three.js canvasini doska ichida to'liq yoyish */
+#three-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    position: absolute; 
+    top: 0;
+    left: 0;
+}
+#initial-message {
+    z-index: 10;
+}
+
+/* === Shakl Xususiyatlari Paneli === */
+#properties-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 250px;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 20; 
+    display: none; 
+    border: 2px solid var(--accent-color);
+}
+#properties-panel h3 {
+    color: var(--accent-color);
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+.property-group label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+.property-group input {
+    width: 80%;
+    padding: 5px;
+    margin-right: 5px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+.unit {
+    font-weight: normal;
+}
+
+/* === Adaptivlik === */
+@media (max-width: 700px) {
+    .grid-layout-container {
+        grid-template-columns: 1fr; 
+        grid-template-rows: auto 1fr;
+    }
+    #properties-panel {
+        right: 50%;
+        transform: translateX(50%);
+        top: auto;
+        bottom: 20px;
+    }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktiv Kletkali Doska</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    
+    <main class="grid-layout-container">
+        
+        <aside class="shapes-sidebar" aria-label="Geometrik Shakllar">
+            <h2>Shakllar</h2>
+            
+            <article class="shape-item" id="shape-cube" draggable="true">
+                <span class="shape-icon">🧊</span><p>Kub</p>
+            </article>
+            <article class="shape-item" id="shape-cylinder" draggable="true">
+                <span class="shape-icon">🛢️</span><p>Silindr</p>
+            </article>
+            <article class="shape-item" id="shape-pyramid" draggable="true">
+                <span class="shape-icon">▲</span><p>Piramida</p>
+            </article>
+        </aside>
+
+        <section id="board-section" class="grid-board-area" aria-label="Vizualizatsiya Doskasi">
+            <p id="initial-message">Shaklni sudrab doskaga tashlang!</p>
+            
+            <aside id="properties-panel">
+                <h3>Shakl O'lchamlari (<span id="panel-shape-name">Kub</span>)</h3>
+                
+                <div id="prop-width" class="property-group">
+                    <label for="input-width">Tomoni (a):</label>
+                    <input type="number" id="input-width" min="0.1" max="5" step="0.1" value="1.5">
+                    <span class="unit">cm</span>
+                </div>
+                
+                <div id="prop-height" class="property-group">
+                    <label for="input-height">Bo'yi (h):</label>
+                    <input type="number" id="input-height" min="0.1" max="5" step="0.1" value="1.5">
+                    <span class="unit">cm</span>
+                </div>
+                
+                <div id="prop-depth" class="property-group">
+                    <label for="input-depth">Uzunligi / Radiusi (r):</label>
+                    <input type="number" id="input-depth" min="0.1" max="5" step="0.1" value="1.5">
+                    <span class="unit">cm</span>
+                </div>
+            </aside>
+        </section>
+        
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
